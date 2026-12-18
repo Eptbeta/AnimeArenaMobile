@@ -105,7 +105,7 @@ namespace AnimeArena.Core
             new HeroDefinition
             {
                 id = HeroId.Sorcerer,
-                displayName = "Lanet Büyücüsü",
+                displayName = "Gojo",
                 tag = "DENGE / PATLAMA",
                 description = "Boşluk Moru ile başlar. Uzaktan delici enerji hasarı verir.",
                 ultName = "ALAN GENİŞLETME",
@@ -119,7 +119,7 @@ namespace AnimeArena.Core
             new HeroDefinition
             {
                 id = HeroId.Swordsman,
-                displayName = "Kara Kılıçlı",
+                displayName = "Guts",
                 tag = "TANK / YAKIN",
                 description = "Ejder Katili ile başlar. Geniş kesikler ve +%15 doğal zırh.",
                 ultName = "BERSERK ÖFKESİ",
@@ -133,7 +133,7 @@ namespace AnimeArena.Core
             new HeroDefinition
             {
                 id = HeroId.Windblade,
-                displayName = "Rüzgar Kılıççısı",
+                displayName = "Luffy",
                 tag = "HIZ / ÇEVİKLİK",
                 description = "Üç Kılıç: Kasırga ile başlar. Çevresini kesintisiz biçer.",
                 ultName = "ŞEYTAN KESİĞİ",

@@ -51,7 +51,8 @@ namespace AnimeArena.Player
             if (_sr == null) _sr = gameObject.AddComponent<SpriteRenderer>();
 
             Sprite custom = assets != null ? assets.GetHeroSprite(hero.id) : null;
-            if (custom != null)
+            bool validCustom = custom != null && custom.texture != null && custom.rect.width > 1f && custom.rect.height > 1f;
+            if (validCustom)
             {
                 _sr.sprite = custom;
                 _baseColor = Color.white;
@@ -64,6 +65,8 @@ namespace AnimeArena.Player
             _sr.color = _baseColor;
             _sr.sortingOrder = 12;
             transform.localScale = Vector3.one * 1.15f;
+
+            Debug.Log($"[AnimeArena][Spawn] Hero={hero.displayName} ({hero.id}) sprite={(_sr.sprite != null ? _sr.sprite.name : "NULL")} worldBounds={_sr.bounds.size:F2} sortingOrder={_sr.sortingOrder} pos={transform.position:F2}");
 
             SetupUnderfootRing(hero.accentColor);
         }

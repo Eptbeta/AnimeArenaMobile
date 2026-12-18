@@ -35,8 +35,15 @@ namespace AnimeArena.Combat
             p._color = color;
 
             var sr = go.AddComponent<SpriteRenderer>();
-            if ((kind == ProjectileKind.Purple || kind == ProjectileKind.VoidHole) && assets != null && assets.hollowPurpleSprite != null)
+            bool usedCustomSprite = false;
+            if ((kind == ProjectileKind.Purple || kind == ProjectileKind.VoidHole)
+                && assets != null && assets.hollowPurpleSprite != null
+                && assets.hollowPurpleSprite.texture != null
+                && assets.hollowPurpleSprite.rect.width > 1f && assets.hollowPurpleSprite.rect.height > 1f)
+            {
                 sr.sprite = assets.hollowPurpleSprite;
+                usedCustomSprite = true;
+            }
             else if (kind == ProjectileKind.BlackMoonWave)
                 sr.sprite = RuntimeSpriteFactory.SlashArc;
             else if (kind == ProjectileKind.Shuriken || kind == ProjectileKind.RasenShuriken)
@@ -44,7 +51,13 @@ namespace AnimeArena.Combat
             else
                 sr.sprite = RuntimeSpriteFactory.OutlinedDisc;
 
-            sr.color = color;
+            if (sr.sprite == null)
+            {
+                sr.sprite = RuntimeSpriteFactory.OutlinedDisc;
+                usedCustomSprite = false;
+            }
+
+            sr.color = usedCustomSprite ? Color.white : color;
             sr.sortingOrder = 14;
             go.transform.localScale = Vector3.one * (radius * 2f);
             float ang = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;

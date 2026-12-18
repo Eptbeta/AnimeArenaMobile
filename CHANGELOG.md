@@ -12,6 +12,31 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) standardını te
 
 ---
 
+## [3.1.0] - 2026-12-18
+
+### Değiştirilen Dosyalar
+- `Assets/_Game/Art/**/*.png.meta` (17 adet piksel sanat import ayarı)
+- `Assets/_Game/Resources/AnimeArenaAssets.asset`
+- `Assets/_Game/Scripts/Core/GameManager.cs`
+- `Assets/_Game/Scripts/Core/GameData.cs`
+- `Assets/_Game/Scripts/Player/PlayerController.cs`
+- `Assets/_Game/Scripts/Combat/EnemyController.cs`
+- `Assets/_Game/Scripts/Combat/ProjectileBehaviour.cs`
+- `Assets/_Game/Scripts/Combat/VisualEffectBehaviour.cs`
+- `Assets/_Game/Scripts/UI/UIManager.cs`
+
+### Düzeltilenler & Eklenenler
+- **Görünmezlik & Çoklu Dilimleme Düzeltmesi (`*.png.meta`, `AnimeArenaAssets.asset`)**:
+  - `Characters/`, `Enemies/`, `Skills/` ve `VFX/` altındaki tüm 16 piksel sanat PNG dosyasının import ayarları `Sprite (2D and UI)`, `Single` modu (`spriteMode: 1`), `Point` filtreleme, `Compression: None` ve oyun içi hedef boyutlara kalibre edilmiş `spritePixelsToUnits` değerleriyle (mevcut GUID'ler korunarak) güncellendi.
+  - `Textures/Kadim Japon taş avlusu döşemesi.png.meta` `Default` doku, `Wrap Mode: Repeat`, `Point` filtreleme ve `Compression: None` olarak ayarlandı.
+  - `AnimeArenaAssets.asset` tüm sprite referansları `Single` (`fileID: 21300000`) ve zemin dokusu `Texture2D` (`fileID: 2800000`) olacak şekilde bağlandı; ters bağlanmış `ultExplosionSprite` ve `hitSparkSprite` alanları düzeltildi.
+- **URP 2D Zemin Düzeltmesi (`GameManager.cs`)**: `SetupInfiniteGround()` içindeki Built-in `Unlit/Texture` 3D Quad kaldırılıp URP 2D uyumlu, `SpriteDrawMode.Tiled` ve `sortingOrder = -100` kullanan `SpriteRenderer` sonsuz zemin sistemine geçirildi.
+- **Özel VFX Renk Tonu & Güvenli Yedekler (`VisualEffectBehaviour.cs`, `ProjectileBehaviour.cs`, `PlayerController.cs`, `EnemyController.cs`)**: Özel VFX/mermi sprite'ları atandığında `Color.white` tonu kullanıldı (beceri renk tonu yalnızca prosedürel yedeklerde korunur); geçersiz/boş sprite durumlarında prosedürel yedek ve geçici spawn `Debug.Log` çıktıları eklendi.
+- **Kahraman İsimleri (`GameData.cs`)**: `HeroId` enum değerleri (`Sorcerer`, `Swordsman`, `Windblade`) korunarak görünen isimler `Gojo`, `Guts` ve `Luffy` olarak güncellendi.
+- **Seviye Atlama Kart İkonları (`UIManager.cs`)**: `UpgradeChoice.Icon` dolu olduğunda seviye atlama kartlarında oran korunarak (`preserveAspect = true`) görüntülenmesi eklendi.
+
+---
+
 ## [3.0.0] - 2026-12-18
 
 ### Genel Bakış

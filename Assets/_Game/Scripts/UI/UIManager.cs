@@ -308,6 +308,21 @@ namespace AnimeArena.UI
                 var btn = CreateButton("Choice_" + i, _upgradeCardContainer, $"[{c.Badge}]  {c.Title}\n{c.Description}", bg, 25, () => GameManager.Instance.ApplyUpgrade(captured));
                 float yMax = 1f - i * (slotH + 0.04f);
                 AnchorRect(btn.GetComponent<RectTransform>(), 0f, yMax - slotH, 1f, yMax);
+
+                if (c.Icon != null)
+                {
+                    var iconGo = CreateImage("Icon", btn.transform, c.Icon, Color.white);
+                    var iconImg = iconGo.GetComponent<Image>();
+                    iconImg.preserveAspect = true;
+                    AnchorRect(iconGo.GetComponent<RectTransform>(), 0.03f, 0.14f, 0.23f, 0.86f);
+
+                    var label = btn.GetComponentInChildren<Text>();
+                    if (label != null)
+                    {
+                        label.alignment = TextAnchor.MiddleLeft;
+                        AnchorRect(label.rectTransform, 0.26f, 0.08f, 0.96f, 0.92f);
+                    }
+                }
             }
             _levelUpPanel.SetActive(true);
         }

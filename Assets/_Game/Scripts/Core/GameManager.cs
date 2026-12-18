@@ -48,8 +48,9 @@ namespace AnimeArena.Core
         private UIManager _ui;
         private FloatingJoystick _joystick;
         private Camera _cam;
-        private Material _groundMat;
-        private Transform _groundQuad;
+        private Transform _groundTransform;
+        private float _groundTileScale = 4f;
+        private int _debugEnemyLogCount;
 
         private float _spawnTimer;
         private float _nextBossTime = 75f;
@@ -86,21 +87,40 @@ namespace AnimeArena.Core
 
         private void SetupInfiniteGround()
         {
-            var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-            quad.name = "ArenaGround";
-            Destroy(quad.GetComponent<Collider>());
-            quad.transform.position = new Vector3(0f, 0f, 5f);
-            quad.transform.localScale = new Vector3(40f, 40f, 1f);
-            var mr = quad.GetComponent<MeshRenderer>();
-            Shader sh = Shader.Find("Unlit/Texture") ?? Shader.Find("Sprites/Default");
-            _groundMat = new Material(sh);
-            Texture2D tex = (Assets != null && Assets.groundTileTexture != null) ? Assets.groundTileTexture : RuntimeSpriteFactory.DefaultGroundTex;
+            if (_groundTransform != null) Destroy(_groundTransform.gameObject);
+
+            var groundGo = new GameObject("ArenaGround");
+            groundGo.transform.position = new Vector3(0f, 0f, 5f);
+            var sr = groundGo.AddComponent<SpriteRenderer>();
+
+            Texture2D tex = (Assets != null && Assets.groundTileTexture != null)
+                ? Assets.groundTileTexture
+                : RuntimeSpriteFactory.DefaultGroundTex;
             tex.wrapMode = TextureWrapMode.Repeat;
-            _groundMat.mainTexture = tex;
-            float tileScale = (Assets != null && Assets.groundTileScale > 0.5f) ? Assets.groundTileScale : 4f;
-            _groundMat.mainTextureScale = new Vector2(40f / tileScale, 40f / tileScale);
-            mr.sharedMaterial = _groundMat;
-            _groundQuad = quad.transform;
+
+            _groundTileScale = (Assets != null && Assets.groundTileScale > 0.5f) ? Assets.groundTileScale : 4f;
+            float ppu = Mathf.Max(1f, tex.width / _groundTileScale);
+            Sprite tileSprite = Sprite.Create(
+                tex,
+                new Rect(0f, 0f, tex.width, tex.height),
+                new Vector2(0.5f, 0.5f),
+                ppu,
+                0,
+                SpriteMeshType.FullRect
+            );
+
+            sr.sprite = tileSprite;
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.tileMode = SpriteTileMode.Continuous;
+            sr.size = new Vector2(_groundTileScale * 14f, _groundTileScale * 14f);
+            sr.color = Color.white;
+            sr.sortingOrder = -100;
+
+            Shader sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
+            if (sh != null) sr.sharedMaterial = new Material(sh);
+
+            _groundTransform = groundGo.transform;
+            Debug.Log($"[AnimeArena][Ground] tex={tex.name} ({tex.width}x{tex.height}) tileScale={_groundTileScale} sortingOrder={sr.sortingOrder} shader={(sh != null ? sh.name : "default")}");
         }
 
         public void SelectHero(HeroId id)
@@ -149,6 +169,7 @@ namespace AnimeArena.Core
             _nextBossTime = 75f;
             _bossIndex = 0;
             _timeStopTimer = 0f;
+            _debugEnemyLogCount = 0;
 
             State = GameState.Playing;
             AudioManager.Instance?.StartBgm();
@@ -192,11 +213,11 @@ namespace AnimeArena.Core
             }
             _cam.transform.position = smooth;
 
-            if (_groundQuad != null && _groundMat != null)
+            if (_groundTransform != null)
             {
-                _groundQuad.position = new Vector3(smooth.x, smooth.y, 5f);
-                float tileScale = (Assets != null && Assets.groundTileScale > 0.5f) ? Assets.groundTileScale : 4f;
-                _groundMat.mainTextureOffset = new Vector2(smooth.x / tileScale, smooth.y / tileScale);
+                float sx = Mathf.Floor(smooth.x / _groundTileScale) * _groundTileScale;
+                float sy = Mathf.Floor(smooth.y / _groundTileScale) * _groundTileScale;
+                _groundTransform.position = new Vector3(sx, sy, 5f);
             }
 
             // Dalga & Boss üretimi
@@ -233,6 +254,7 @@ namespace AnimeArena.Core
             Vector3 pos = Player.transform.position + new Vector3(Mathf.Cos(ang) * dist, Mathf.Sin(ang) * dist, 0f);
             var e = EnemyController.Spawn(def, pos, 1f + RunTime / 145f, Assets);
             ActiveEnemies.Add(e);
+            LogEnemySpawnDebug(e);
         }
 
         private void SpawnBoss()
@@ -243,9 +265,21 @@ namespace AnimeArena.Core
             Vector3 pos = Player.transform.position + new Vector3(Random.Range(-2f, 2f), _cam.orthographicSize * 1.25f, 0f);
             var boss = EnemyController.Spawn(def, pos, 1f + (_bossIndex - 1) * 0.55f, Assets);
             ActiveEnemies.Add(boss);
+            LogEnemySpawnDebug(boss);
             AudioManager.Instance?.PlayTimeStop();
             ShakeCamera(0.3f, 0.25f);
             FloatingTextBehaviour.Spawn(Player.transform.position + Vector3.up * 2f, "BOSS: " + def.displayName, def.color, 0.16f);
+        }
+
+        private void LogEnemySpawnDebug(EnemyController e)
+        {
+            if (e == null || (!e.IsBoss && _debugEnemyLogCount >= 6)) return;
+            _debugEnemyLogCount++;
+            var esr = e.GetComponent<SpriteRenderer>();
+            string spName = (esr != null && esr.sprite != null) ? esr.sprite.name : "NULL";
+            string bounds = esr != null ? esr.bounds.size.ToString("F2") : "N/A";
+            int order = esr != null ? esr.sortingOrder : -999;
+            Debug.Log($"[AnimeArena][Spawn] Enemy={e.name} sprite={spName} worldBounds={bounds} sortingOrder={order} pos={e.transform.position:F2}");
         }
 
         public EnemyController FindNearestEnemy(Vector3 from, float maxDist, HashSet<EnemyController> exclude = null)

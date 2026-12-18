@@ -44,7 +44,8 @@ namespace AnimeArena.Combat
 
             e._sr = go.AddComponent<SpriteRenderer>();
             Sprite custom = assets != null ? assets.GetEnemySprite(def.id) : null;
-            if (custom != null)
+            bool validCustom = custom != null && custom.texture != null && custom.rect.width > 1f && custom.rect.height > 1f;
+            if (validCustom)
             {
                 e._sr.sprite = custom;
                 e._sr.color = Color.white;

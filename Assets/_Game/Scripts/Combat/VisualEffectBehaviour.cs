@@ -20,7 +20,7 @@ namespace AnimeArena.Combat
         public void Init(Sprite sprite, Color color, float duration, Vector3 startScale, Vector3 endScale, Transform follow = null, int sortOrder = 15)
         {
             _sr = gameObject.AddComponent<SpriteRenderer>();
-            _sr.sprite = sprite;
+            _sr.sprite = (sprite != null && sprite.texture != null) ? sprite : RuntimeSpriteFactory.SoftCircle;
             _sr.color = color;
             _sr.sortingOrder = sortOrder;
             _baseColor = color;
@@ -51,9 +51,12 @@ namespace AnimeArena.Combat
             go.transform.position = pos;
             go.transform.rotation = Quaternion.Euler(0, 0, angleDeg);
             var vfx = go.AddComponent<VisualEffectBehaviour>();
-            Sprite sp = (assets != null && assets.slashVfxSprite != null) ? assets.slashVfxSprite : RuntimeSpriteFactory.SlashArc;
+            bool hasCustom = assets != null && assets.slashVfxSprite != null && assets.slashVfxSprite.texture != null
+                             && assets.slashVfxSprite.rect.width > 1f && assets.slashVfxSprite.rect.height > 1f;
+            Sprite sp = hasCustom ? assets.slashVfxSprite : RuntimeSpriteFactory.SlashArc;
+            Color tint = hasCustom ? Color.white : color;
             Vector3 s = Vector3.one * (radius * 2.1f);
-            vfx.Init(sp, color, 0.24f, s * 0.85f, s * 1.15f, follow, 16);
+            vfx.Init(sp, tint, 0.24f, s * 0.85f, s * 1.15f, follow, 16);
         }
 
         public static void SpawnRingBurst(Vector3 pos, float radius, Color color, AssetRegistry assets)
@@ -67,8 +70,11 @@ namespace AnimeArena.Combat
             var go = new GameObject("VFX_Burst");
             go.transform.position = pos;
             var vfx = go.AddComponent<VisualEffectBehaviour>();
-            Sprite sp = (assets != null && assets.ultExplosionSprite != null) ? assets.ultExplosionSprite : RuntimeSpriteFactory.Ring;
-            vfx.Init(sp, color, 0.42f, Vector3.one * 0.8f, Vector3.one * (radius * 2.0f), null, 17);
+            bool hasCustom = assets != null && assets.ultExplosionSprite != null && assets.ultExplosionSprite.texture != null
+                             && assets.ultExplosionSprite.rect.width > 1f && assets.ultExplosionSprite.rect.height > 1f;
+            Sprite sp = hasCustom ? assets.ultExplosionSprite : RuntimeSpriteFactory.Ring;
+            Color tint = hasCustom ? Color.white : color;
+            vfx.Init(sp, tint, 0.42f, Vector3.one * 0.8f, Vector3.one * (radius * 2.0f), null, 17);
         }
 
         public static void SpawnBeam(Vector3 pos, float angleDeg, float length, float width, Color color)
@@ -92,8 +98,11 @@ namespace AnimeArena.Combat
             go.transform.position = pos;
             go.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 360f));
             var vfx = go.AddComponent<VisualEffectBehaviour>();
-            Sprite sp = (assets != null && assets.hitSparkSprite != null) ? assets.hitSparkSprite : RuntimeSpriteFactory.SoftCircle;
-            vfx.Init(sp, color, 0.18f, Vector3.one * 0.35f, Vector3.one * 1.05f, null, 18);
+            bool hasCustom = assets != null && assets.hitSparkSprite != null && assets.hitSparkSprite.texture != null
+                             && assets.hitSparkSprite.rect.width > 1f && assets.hitSparkSprite.rect.height > 1f;
+            Sprite sp = hasCustom ? assets.hitSparkSprite : RuntimeSpriteFactory.SoftCircle;
+            Color tint = hasCustom ? Color.white : color;
+            vfx.Init(sp, tint, 0.18f, Vector3.one * 0.35f, Vector3.one * 1.05f, null, 18);
         }
     }
 

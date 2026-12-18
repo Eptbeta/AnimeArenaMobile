@@ -12,15 +12,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac68783f4b429ec4781a0d8a7693729e, type: 3}
   m_Name: AnimeArenaAssets
   m_EditorClassIdentifier: Assembly-CSharp::AnimeArena.Core.AssetRegistry
-  groundTileTexture: {fileID: 0}
+  groundTileTexture: {fileID: 2800000, guid: 7354c4cc6dbd7e84d92d97dabb1aeea7, type: 3}
   groundTileScale: 4
-  heroSprites: []
-  enemySprites: []
-  skillIcons: []
-  slashVfxSprite: {fileID: 0}
-  hollowPurpleSprite: {fileID: 0}
-  ultExplosionSprite: {fileID: 0}
-  hitSparkSprite: {fileID: 0}
+  heroSprites:
+  - id: 0
+    sprite: {fileID: 21300000, guid: 03a411d49f03d9b488f6b74ace9ad512, type: 3}
+  - id: 1
+    sprite: {fileID: 21300000, guid: e195977c73e79024f8efd78b87b91bc4, type: 3}
+  - id: 2
+    sprite: {fileID: 21300000, guid: 479576cf7f96290449b324fa124b5c34, type: 3}
+  enemySprites:
+  - id: 0
+    sprite: {fileID: 21300000, guid: 25cb0563b070bf54fa470743d9312740, type: 3}
+  - id: 1
+    sprite: {fileID: 21300000, guid: 83a64e9df08e12c419bede8f30db1d93, type: 3}
+  - id: 2
+    sprite: {fileID: 21300000, guid: ae925c83748c1764ead858c39d3b1200, type: 3}
+  - id: 3
+    sprite: {fileID: 21300000, guid: 46bfd2a7d9bd07b499518d622990db6e, type: 3}
+  - id: 4
+    sprite: {fileID: 21300000, guid: aeabe843a03762d4fa3ad05cc0465dbd, type: 3}
+  - id: 5
+    sprite: {fileID: 21300000, guid: 75ac46765ef0c5a4caf1b6e1bd417c33, type: 3}
+  skillIcons:
+  - id: 0
+    icon: {fileID: 21300000, guid: 0b37a232d63737242b2444f8085c89a7, type: 3}
+  - id: 1
+    icon: {fileID: 21300000, guid: dae283d1a822a1145ad08d459a14e864, type: 3}
+  - id: 2
+    icon: {fileID: 21300000, guid: 16bfe36514c4abc45980ae4ed1ff01be, type: 3}
+  slashVfxSprite: {fileID: 21300000, guid: 2c054e3bc4c858b4bb4fec25d73839dd, type: 3}
+  hollowPurpleSprite: {fileID: 21300000, guid: 189ed4243cacbee47b629c0c33434f1c, type: 3}
+  ultExplosionSprite: {fileID: 21300000, guid: 73ce314de02fc0c489d50f161b69987d, type: 3}
+  hitSparkSprite: {fileID: 21300000, guid: 6dced7d15248e0a458f152e4b9014619, type: 3}
   customUltVfxPrefab: {fileID: 0}
   customHitVfxPrefab: {fileID: 0}
   battleBgm: {fileID: 0}
