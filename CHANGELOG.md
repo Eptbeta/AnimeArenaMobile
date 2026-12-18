@@ -12,6 +12,19 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) standardını te
 
 ---
 
+## [3.1.1] - 2026-12-18
+
+### Değiştirilen Dosyalar
+- `Assets/_Game/Scripts/Core/GameManager.cs`
+- `Assets/_Game/Scripts/Player/PlayerController.cs`
+- `Assets/_Game/Art/**/*.png.meta` (16 adet sprite `.meta` dosyasında Unity tarafından üretilen `spriteID` alanları)
+
+### Temizlik & Düzeltmeler
+- Unity Play Mode doğrulaması sonrası `GameManager.cs` ve `PlayerController.cs` içindeki geçici `[AnimeArena][Ground]` ve `[AnimeArena][Spawn]` `Debug.Log` satırları ile geçici sayaç/yardımcı metot kaldırıldı.
+- Unity 6 yeniden içe aktarma sırasında oluşan tekil sprite `spriteID` alanları kaydedildi.
+
+---
+
 ## [3.1.0] - 2026-12-18
 
 ### Değiştirilen Dosyalar

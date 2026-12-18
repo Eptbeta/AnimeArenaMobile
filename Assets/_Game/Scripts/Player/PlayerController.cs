@@ -66,8 +66,6 @@ namespace AnimeArena.Player
             _sr.sortingOrder = 12;
             transform.localScale = Vector3.one * 1.15f;
 
-            Debug.Log($"[AnimeArena][Spawn] Hero={hero.displayName} ({hero.id}) sprite={(_sr.sprite != null ? _sr.sprite.name : "NULL")} worldBounds={_sr.bounds.size:F2} sortingOrder={_sr.sortingOrder} pos={transform.position:F2}");
-
             SetupUnderfootRing(hero.accentColor);
         }
 

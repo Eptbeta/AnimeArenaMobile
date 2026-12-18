@@ -50,7 +50,6 @@ namespace AnimeArena.Core
         private Camera _cam;
         private Transform _groundTransform;
         private float _groundTileScale = 4f;
-        private int _debugEnemyLogCount;
 
         private float _spawnTimer;
         private float _nextBossTime = 75f;
@@ -120,7 +119,6 @@ namespace AnimeArena.Core
             if (sh != null) sr.sharedMaterial = new Material(sh);
 
             _groundTransform = groundGo.transform;
-            Debug.Log($"[AnimeArena][Ground] tex={tex.name} ({tex.width}x{tex.height}) tileScale={_groundTileScale} sortingOrder={sr.sortingOrder} shader={(sh != null ? sh.name : "default")}");
         }
 
         public void SelectHero(HeroId id)
@@ -169,7 +167,6 @@ namespace AnimeArena.Core
             _nextBossTime = 75f;
             _bossIndex = 0;
             _timeStopTimer = 0f;
-            _debugEnemyLogCount = 0;
 
             State = GameState.Playing;
             AudioManager.Instance?.StartBgm();
@@ -254,7 +251,6 @@ namespace AnimeArena.Core
             Vector3 pos = Player.transform.position + new Vector3(Mathf.Cos(ang) * dist, Mathf.Sin(ang) * dist, 0f);
             var e = EnemyController.Spawn(def, pos, 1f + RunTime / 145f, Assets);
             ActiveEnemies.Add(e);
-            LogEnemySpawnDebug(e);
         }
 
         private void SpawnBoss()
@@ -265,21 +261,9 @@ namespace AnimeArena.Core
             Vector3 pos = Player.transform.position + new Vector3(Random.Range(-2f, 2f), _cam.orthographicSize * 1.25f, 0f);
             var boss = EnemyController.Spawn(def, pos, 1f + (_bossIndex - 1) * 0.55f, Assets);
             ActiveEnemies.Add(boss);
-            LogEnemySpawnDebug(boss);
             AudioManager.Instance?.PlayTimeStop();
             ShakeCamera(0.3f, 0.25f);
             FloatingTextBehaviour.Spawn(Player.transform.position + Vector3.up * 2f, "BOSS: " + def.displayName, def.color, 0.16f);
-        }
-
-        private void LogEnemySpawnDebug(EnemyController e)
-        {
-            if (e == null || (!e.IsBoss && _debugEnemyLogCount >= 6)) return;
-            _debugEnemyLogCount++;
-            var esr = e.GetComponent<SpriteRenderer>();
-            string spName = (esr != null && esr.sprite != null) ? esr.sprite.name : "NULL";
-            string bounds = esr != null ? esr.bounds.size.ToString("F2") : "N/A";
-            int order = esr != null ? esr.sortingOrder : -999;
-            Debug.Log($"[AnimeArena][Spawn] Enemy={e.name} sprite={spName} worldBounds={bounds} sortingOrder={order} pos={e.transform.position:F2}");
         }
 
         public EnemyController FindNearestEnemy(Vector3 from, float maxDist, HashSet<EnemyController> exclude = null)
