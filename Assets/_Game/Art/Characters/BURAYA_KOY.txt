@@ -1,0 +1,1 @@
+hero_sorcerer.png, hero_swordsman.png, hero_windblade.png (Sprite 2D, 256-512px seffaf PNG, saga bakan)

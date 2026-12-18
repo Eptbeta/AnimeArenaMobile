@@ -1,0 +1,1 @@
+ground_tile.png (512x512 seamless koyu zemin, Wrap Mode: Repeat)
